@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800" role="img" aria-labelledby="title desc">
+  <title id="title">EC2 to S3 access using an IAM role</title>
+  <desc id="desc">An EC2 instance assumes an IAM role through its instance profile, obtains temporary credentials, and uses the AWS CLI to access Amazon S3.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#315b8a"/></marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#23845b"/></marker>
+    <style>
+      .h{font:700 34px Arial,sans-serif;fill:#15304b}
+      .sub{font:18px Arial,sans-serif;fill:#526579}
+      .boxTitle{font:700 23px Arial,sans-serif;fill:#18324d}
+      .body{font:17px Arial,sans-serif;fill:#30475f}
+      .small{font:15px Arial,sans-serif;fill:#526579}
+      .line{stroke:#315b8a;stroke-width:4;fill:none;marker-end:url(#arrow)}
+      .green{stroke:#23845b;stroke-width:4;fill:none;marker-end:url(#arrowGreen)}
+      .dash{stroke-dasharray:9 8}
+    </style>
+  </defs>
+  <rect width="1400" height="800" fill="#f5f8fc"/>
+  <text x="700" y="66" text-anchor="middle" class="h">EC2 to Amazon S3 using an IAM Role</text>
+  <text x="700" y="103" text-anchor="middle" class="sub">Temporary credentials — no long-term access keys stored on the instance</text>
+
+  <rect x="65" y="190" width="270" height="180" rx="18" fill="#fff" stroke="#93aac4" stroke-width="2"/>
+  <text x="200" y="235" text-anchor="middle" class="boxTitle">IAM Role</text>
+  <text x="200" y="274" text-anchor="middle" class="body">Custom_EC2_to_S3</text>
+  <text x="200" y="306" text-anchor="middle" class="small">Trusted service: EC2</text>
+  <text x="200" y="337" text-anchor="middle" class="small">S3 permissions attached</text>
+
+  <rect x="475" y="170" width="430" height="390" rx="22" fill="#eaf2fb" stroke="#537ca8" stroke-width="3"/>
+  <text x="690" y="215" text-anchor="middle" class="boxTitle">Amazon EC2 Instance</text>
+  <text x="690" y="249" text-anchor="middle" class="small">user_server_Merlin • Amazon Linux 2023</text>
+  <rect x="525" y="285" width="330" height="105" rx="14" fill="#fff" stroke="#9cb4cc" stroke-width="2"/>
+  <text x="690" y="326" text-anchor="middle" class="boxTitle">EC2 Instance Profile</text>
+  <text x="690" y="357" text-anchor="middle" class="small">Role attached to the instance</text>
+  <rect x="525" y="425" width="330" height="95" rx="14" fill="#fff" stroke="#9cb4cc" stroke-width="2"/>
+  <text x="690" y="465" text-anchor="middle" class="boxTitle">AWS CLI</text>
+  <text x="690" y="494" text-anchor="middle" class="small">aws s3 ls</text>
+
+  <rect x="1060" y="280" width="275" height="190" rx="18" fill="#fff" stroke="#78a98f" stroke-width="2"/>
+  <text x="1197" y="328" text-anchor="middle" class="boxTitle">Amazon S3</text>
+  <text x="1197" y="366" text-anchor="middle" class="body">Bucket listing / access</text>
+  <text x="1197" y="402" text-anchor="middle" class="small">Authorization evaluated</text>
+  <text x="1197" y="428" text-anchor="middle" class="small">against role permissions</text>
+
+  <path d="M335 280 C390 280 410 235 475 235" class="line"/>
+  <text x="403" y="205" text-anchor="middle" class="small">Trust relationship</text>
+  <path d="M475 340 L430 340 L430 360 L335 360" class="green dash"/>
+  <text x="399" y="390" text-anchor="middle" class="small">Assume role</text>
+
+  <path d="M690 390 L690 425" class="green"/>
+  <text x="715" y="414" class="small">Temporary credentials</text>
+
+  <path d="M855 470 L1060 390" class="line"/>
+  <text x="956" y="405" text-anchor="middle" class="small">Signed S3 API request</text>
+
+  <rect x="145" y="625" width="1110" height="105" rx="16" fill="#e8f4ee" stroke="#8bbba1" stroke-width="2"/>
+  <text x="700" y="666" text-anchor="middle" class="boxTitle">Verification in the lab</text>
+  <text x="700" y="700" text-anchor="middle" class="body">Before role attachment: credentials not found  →  After role attachment: aws s3 ls returned bucket listing</text>
+  <text x="700" y="770" text-anchor="middle" class="small">Demo policy: AmazonS3FullAccess (broad; use least privilege in production)</text>
+</svg>
